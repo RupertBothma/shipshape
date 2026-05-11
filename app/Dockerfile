@@ -1,5 +1,5 @@
 # --- builder stage ---
-FROM python:3.14.3-slim@sha256:486b8092bfb12997e10d4920897213a06563449c951c5506c2a2cfaf591c599f AS builder
+FROM python:3.15.0b1-slim@sha256:89a7e6cfaeb87cc9884cf07c481a760b11e501b3dca0b31fa25d9360ab1e12f9 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1
 
@@ -9,7 +9,7 @@ COPY app/requirements.txt /build/requirements.txt
 RUN pip install --no-cache-dir --prefix=/install -r /build/requirements.txt
 
 # --- runtime stage ---
-FROM python:3.14.3-slim@sha256:486b8092bfb12997e10d4920897213a06563449c951c5506c2a2cfaf591c599f
+FROM python:3.15.0b1-slim@sha256:89a7e6cfaeb87cc9884cf07c481a760b11e501b3dca0b31fa25d9360ab1e12f9
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
